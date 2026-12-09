@@ -15,9 +15,8 @@ await update(
           .then((connectionDetails) => {
             if (!connectionDetails) return
             store.dispatch(connectPending({
-              connectionId: buildConnectionId(connectionDetails.host, connectionDetails.port, connectionDetails.db),
-              connectionDetails,
-              usePreconfiguredConnection: true,
+              connectionId: buildNormalizedConnectionId(connectionDetails.host, connectionDetails.port, connectionDetails.db),
+              connectionDetails: { ...connectionDetails, usePreconfiguredConnection: true },
             }))
           })
           .catch(() => undefined)
@@ -32,18 +31,21 @@ await update(
 )
 await update(
   'apps/server/src/actions/connection.ts',
-  '  connectionId: string,\n  isRetry?: boolean,',
-  '  connectionId: string,\n  usePreconfiguredConnection?: boolean,\n  isRetry?: boolean,',
+  '  db: number;\n}',
+  '  db: number;\n  usePreconfiguredConnection?: boolean;\n}',
 )
 await update(
   'apps/server/src/actions/connection.ts',
-  '    const client = await connectToValkey(',
-  '    const connectionDetails = payload.usePreconfiguredConnection && preConfiguredConnection\n      ? initialConnectionDetails\n      : payload.connectionDetails\n\n    const client = await connectToValkey(',
+  '    const { connectionId, connectionDetails } = payload',
+  `    const { connectionId } = payload
+    const connectionDetails = payload.connectionDetails.usePreconfiguredConnection && preConfiguredConnection
+      ? initialConnectionDetails
+      : payload.connectionDetails`,
 )
 await update(
   'apps/server/src/actions/connection.ts',
-  '      payload,\n    )',
-  '      { ...payload, connectionDetails },\n    )',
+  '      payload,\n      { probed, endpoint },',
+  '      { ...payload, connectionDetails },\n      { probed, endpoint },',
 )
 
 await update(
@@ -59,7 +61,7 @@ await update(
 await update(
   'apps/server/src/index.ts',
   `  if (preConfiguredConnection) {
-    startPreconfiguredMetricsServers()
+    startPreconfiguredMetricsServers().catch(exitOnMisconfiguration("preconfigured connection"))
   }
 `,
   '',
