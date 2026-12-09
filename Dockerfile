@@ -1,4 +1,4 @@
-FROM node:25-bookworm-slim AS builder
+FROM node:26-bookworm-slim AS builder
 
 ARG VALKEY_ADMIN_VERSION=1.4.0
 
@@ -15,7 +15,7 @@ RUN node /tmp/patch.mjs \
   && npm ci \
   && npm run build:all
 
-FROM node:25-bookworm-slim
+FROM node:26-bookworm-slim
 
 WORKDIR /app
 
