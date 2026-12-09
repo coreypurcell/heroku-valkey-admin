@@ -58,7 +58,7 @@ const sanitizedHeaders = (headers) => {
 
 const upstream = spawn('node', ['apps/server/dist/index.js'], {
   cwd: '/app',
-  env: { ...process.env, ...valkeyEnvironment(), PORT: String(upstreamPort) },
+  env: { ...process.env, ...valkeyEnvironment(), PORT: String(upstreamPort), VALKEY_ADMIN_ALLOW_ANY_HOST: 'true' },
   stdio: 'inherit',
 })
 

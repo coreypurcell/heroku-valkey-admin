@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 COPY --from=builder /build/package.json /build/package-lock.json ./
 COPY --from=builder /build/apps/server/package.json ./apps/server/
 COPY --from=builder /build/common/package.json ./common/
+COPY --from=builder /build/apps/mcp/package.json ./apps/mcp/
 COPY --from=builder /build/apps/metrics/config.yml ./apps/metrics/
 
 RUN npm ci --omit=dev \
