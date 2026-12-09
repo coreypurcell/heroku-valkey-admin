@@ -50,8 +50,8 @@ Valkey Admin has no built-in authentication or role-based access controls. This 
 
 ## Maintenance
 
-Dependabot checks the pinned Valkey Admin source version weekly and opens one pull request for an upstream update after a seven-day cooldown. CI builds an AMD64 image and verifies authenticated access before the update is merged.
+This template builds a pinned Valkey Admin source release (`VALKEY_ADMIN_VERSION` in the `Dockerfile`) and applies `patch.mjs` to add the `/bootstrap` endpoint used for `REDIS_URL` auto-connection. Renovate opens pull requests for new Valkey Admin releases and Node image updates after a seven-day wait.
 
-This template builds the pinned upstream source to add the runtime bootstrap endpoint required for `REDIS_URL` auto-connection. Review each Dependabot update because the small bootstrap patch must apply cleanly. Dependabot also tracks the Node image used for the build and runtime.
+The patch targets upstream source and can break between releases. Before merging an update, review the [Valkey Admin releases](https://github.com/valkey-io/valkey-admin/releases) and make sure CI passes. After deploying, confirm the deployed app still requires Basic Auth, `GET /bootstrap` does not return a password, and the attached Key-Value Store opens successfully.
 
 Valkey Admin is licensed under [Apache-2.0](https://github.com/valkey-io/valkey-admin/blob/main/LICENSE).
