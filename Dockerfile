@@ -1,6 +1,6 @@
 FROM node:26-bookworm-slim AS builder
 
-ARG VALKEY_ADMIN_VERSION=1.4.0
+ARG VALKEY_ADMIN_VERSION=1.5.0
 
 WORKDIR /build
 
